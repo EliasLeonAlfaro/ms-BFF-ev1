@@ -78,13 +78,14 @@ jobs:
           echo "Eliminando contenedor anterior..."
           docker rm -f ms-bff || true
 
-          echo "Iniciando BFF..."
+                    echo "Iniciando BFF..."
           docker run -d \
             --name ms-bff \
             --restart unless-stopped \
             --network cloudnative-network \
             -p 8083:8083 \
             --env-file ~/cloudnative/bff.env \
+            --env-file ~/cloudnative/monitoreo.env \
             ms-bff
 
           docker image prune -f
